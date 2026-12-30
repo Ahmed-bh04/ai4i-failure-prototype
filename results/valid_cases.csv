@@ -1,0 +1,7 @@
+id,record_id,type,air_temperature_k,process_temperature_k,rotational_speed_rpm,torque_nm,tool_wear_min,expected,dataset_label,predicted_class,model_version,score,against_label,endpoint_name,request_id,http_status,saved_model_class,passed
+V1,8,L,298.1,308.6,1527.0,40.2,16.0,"accepted, class and v1.0.0 returned",0,0,v1.0.0,0.00012256397167220712,correct,ai4i-xgb-v1-0-0-131800,4440b368-8b1b-476a-ac2d-5e58732cd7d6,200,0,True
+V2,10,M,298.5,309.0,1741.0,28.0,21.0,"accepted, class and v1.0.0 returned",0,0,v1.0.0,0.0001802189799491316,correct,ai4i-xgb-v1-0-0-131800,124747a3-23d2-4a0e-ad68-50c0e99b5316,200,0,True
+V3,12,H,298.6,309.1,1423.0,44.3,29.0,"accepted, class and v1.0.0 returned",0,0,v1.0.0,0.0019028119277209044,correct,ai4i-xgb-v1-0-0-131800,cf0a15d2-476b-4c07-9467-2c4bed53b8d9,200,0,True
+V4,243,L,298.0,308.2,1348.0,58.8,202.0,"accepted, class and v1.0.0 returned",1,1,v1.0.0,0.6245601177215576,correct,ai4i-xgb-v1-0-0-131800,d0e8fd9a-b2ff-4dd7-a65c-c96558f7d521,200,1,True
+V5,1493,M,298.0,308.7,1479.0,58.5,176.0,"accepted, class and v1.0.0 returned",1,0,v1.0.0,0.0030464790761470795,missed failure,ai4i-xgb-v1-0-0-131800,08f7a067-5b45-46d8-8b48-63efeb5651ba,200,0,True
+V6,2865,H,300.6,309.4,1380.0,47.6,246.0,"accepted, class and v1.0.0 returned",1,1,v1.0.0,0.16642095148563385,correct,ai4i-xgb-v1-0-0-131800,e61ad139-cdf0-4a6c-a286-9e0c865b39b5,200,1,True

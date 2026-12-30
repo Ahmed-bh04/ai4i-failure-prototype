@@ -1,0 +1,4 @@
+setting,threshold,accuracy,precision,recall,f1,f2,caught_failures_tp,missed_failures_fn,false_alarms_fp,correct_no_failure_tn,runtime_seconds,runtime_note
+Baseline: always 0,,0.966,0.0,0.0,0.0,0.0,0,51,0,1449,0.0217,no training
+XGBoost at 0.50,0.5,0.986,0.8571428571428571,0.7058823529411765,0.7741935483870968,0.7317073170731707,36,15,6,1443,109.0,training job
+XGBoost at 0.15 (chosen),0.15,0.9786666666666667,0.6417910447761194,0.8431372549019608,0.7288135593220338,0.7933579335793358,43,8,24,1425,0.2684,"threshold search, same model, no second job"

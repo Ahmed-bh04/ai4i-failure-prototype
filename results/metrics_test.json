@@ -1,0 +1,32 @@
+{
+  "source": "test_predictions.csv, returned by the deployed endpoint",
+  "endpoint_name": [
+    "ai4i-xgb-v1-0-0-131800"
+  ],
+  "rows": 1500,
+  "failures": 51,
+  "zero_division": "precision is reported as 0 when no alarm is raised (0 divided by 0)",
+  "baseline": {
+    "always_predicts": 0,
+    "accuracy": 0.966,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f2": 0.0,
+    "caught_failures_tp": 0,
+    "missed_failures_fn": 51,
+    "false_alarms_fp": 0,
+    "correct_no_failure_tn": 1449
+  },
+  "deployed_model": {
+    "accuracy": 0.9773333333333334,
+    "precision": 0.6268656716417911,
+    "recall": 0.8235294117647058,
+    "f1": 0.711864406779661,
+    "f2": 0.7749077490774908,
+    "caught_failures_tp": 42,
+    "missed_failures_fn": 9,
+    "false_alarms_fp": 25,
+    "correct_no_failure_tn": 1424
+  }
+}

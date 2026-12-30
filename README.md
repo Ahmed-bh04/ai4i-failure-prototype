@@ -19,11 +19,24 @@ Column details are in [data/data_dictionary.md](data/data_dictionary.md).
 
 ## Results
 
-RESULTS_PLACEHOLDER
+Test set: 1,500 records, 51 failures. All scores were returned by the deployed SageMaker endpoint.
+
+| Class 1 (failure) | Baseline, always 0 | Deployed model | Same model on validation |
+| --- | --- | --- | --- |
+| Accuracy | 0.966 | 0.977 | 0.979 |
+| Precision | 0.000 | 0.627 | 0.642 |
+| Recall | 0.000 | 0.824 | 0.843 |
+| F1 | 0.000 | 0.712 | 0.729 |
+
+The model caught 42 of 51 failures, missed 9 and raised 25 false alarms. The baseline never raises an alarm, so its precision is 0/0 and is reported as 0.
+
+![Confusion matrix](docs/fig4_confusion_matrix.png)
+
+The endpoint and the saved model gave the same class for all 1,500 rows. After the endpoint was deleted and rebuilt from the saved file, V1 to V6 returned the same classes and scores (`results/recreation_check.csv`).
 
 ## Setup
 
-Python 3.12 was used on the PC. The SageMaker notebook used the `conda_python3` kernel (LAB_PYTHON_PLACEHOLDER) with `xgboost==1.7.4`, the version inside the built-in container `1.7-1`.
+Python 3.12 was used on the PC. The SageMaker notebook used the `conda_python3` kernel (Python 3.10.20) with `xgboost==1.7.4`, the version inside the built-in container `1.7-1`.
 
 ```bash
 git clone https://github.com/Ahmed-bh04/ai4i-failure-prototype.git
@@ -48,7 +61,23 @@ Test rows are locked: the client refuses to send them until the threshold is fro
 
 ## Prediction examples
 
-EXAMPLES_PLACEHOLDER
+A valid reading (V4) and the main fields of the answer. The endpoint in this example has been deleted.
+
+```json
+{"type": "L", "air_temperature_k": 298.0, "process_temperature_k": 308.2, "rotational_speed_rpm": 1348.0, "torque_nm": 58.8, "tool_wear_min": 202.0}
+```
+
+```json
+{"accepted": true, "aws_called": true, "model_version": "v1.0.0", "predicted_class": 1, "score": 0.6245601177215576, "threshold": 0.15, "endpoint_name": "ai4i-xgb-v1-0-0-131800", "http_status": 200}
+```
+
+The same kind of reading with the torque left blank (N1) is refused by the client before any AWS call:
+
+```text
+Missing field: torque_nm
+```
+
+All cases are in [examples/](examples/), and their results are in `results/valid_cases.csv` and `results/invalid_cases.csv`.
 
 ## Tests
 
@@ -60,7 +89,8 @@ The tests need no AWS account. They cover the split, the preprocessing, the four
 
 ## Model and limits
 
-MODEL_PLACEHOLDER
+- **Model:** SageMaker built-in XGBoost, container `1.7-1`, one training job. Settings: `objective=binary:logistic`, `num_round=100`, `max_depth=4`, `eta=0.2`, `eval_metric=logloss`, `seed=42`.
+- **Threshold:** 0.15. Rule: highest F2 for class 1 on validation, candidates 0.05 to 0.95 in steps of 0.05, ties to the value nearest 0.50; score at or above the threshold = class 1. It was frozen before any test row was scored.
 
 - **The score** runs from 0 to 1, and higher means the reading looks more like past failures. It has not been checked as a probability, so do not read it as one.
 - **Dataset limit:** the records are synthetic and neighbouring rows are related. 1,380 of the 1,500 test rows have a direct neighbour in training, so results on real machines could be worse.

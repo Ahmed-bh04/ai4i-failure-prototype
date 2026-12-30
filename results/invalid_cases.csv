@@ -1,0 +1,5 @@
+id,change,expected,actual,aws_called,checked_by,passed
+N1,Torque left blank,Missing field: torque_nm,Missing field: torque_nm,False,"client, before any AWS call",True
+N2,Unsupported Type,"Type must be L, M or H","Type must be L, M or H",False,"client, before any AWS call",True
+N3,Speed is text,rotational_speed_rpm must be a number,rotational_speed_rpm must be a number,False,"client, before any AWS call",True
+N4,Torque is infinite,torque_nm must be finite,torque_nm must be finite,False,"client, before any AWS call",True

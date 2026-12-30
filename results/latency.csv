@@ -1,0 +1,23 @@
+request,rows,ms
+first,1,88.8
+repeat 1,1,13.7
+repeat 2,1,12.3
+repeat 3,1,10.0
+repeat 4,1,11.2
+repeat 5,1,10.0
+repeat 6,1,9.4
+repeat 7,1,10.9
+repeat 8,1,12.0
+repeat 9,1,9.5
+repeat 10,1,8.9
+repeat 11,1,8.7
+repeat 12,1,9.0
+repeat 13,1,9.4
+repeat 14,1,8.6
+repeat 15,1,8.8
+repeat 16,1,8.7
+repeat 17,1,8.6
+repeat 18,1,7.7
+repeat 19,1,9.0
+repeat 20,1,11.7
+whole test set,1500,49.1

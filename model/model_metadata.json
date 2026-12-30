@@ -1,0 +1,31 @@
+{
+  "model_version": "v1.0.0",
+  "threshold": 0.15,
+  "threshold_rule": "highest F2 for class 1 on validation, candidates 0.05 to 0.95 in steps of 0.05, ties to the value nearest 0.50; score at or above the threshold = class 1",
+  "frozen_at": "2026-12-30 13:17:51",
+  "frozen_at_timezone": "Bahrain, UTC+3",
+  "model_file": "model.tar.gz",
+  "model_sha256": "ad90db99a5fa8f834a46163987bf99f7f2fe43590209c60c07c0d92da4ac0c84",
+  "model_bytes": 36916,
+  "training_job": "ai4i-xgb-v1-0-0-130831",
+  "container": "sagemaker-xgboost:1.7-1",
+  "hyperparameters": {
+    "objective": "binary:logistic",
+    "num_round": "100",
+    "max_depth": "4",
+    "eta": "0.2",
+    "eval_metric": "logloss",
+    "seed": "42"
+  },
+  "feature_schema": "preprocessing.json",
+  "dataset_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "versions": {
+    "python": "3.10.20",
+    "sagemaker": "2.189.0",
+    "boto3": "1.45.5",
+    "xgboost": "1.7.4",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2"
+  }
+}
