@@ -1,0 +1,10 @@
+config.json
+.env
+.aws/
+scratch/
+evidence/
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.venv/
+PROGRESS.md

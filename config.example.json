@@ -1,0 +1,10 @@
+{
+  "region": "<your-region>",
+  "bucket": "<your-bucket>",
+  "prefix": "ai4i-xgb-v1-0-0",
+  "role_arn": "<your-sagemaker-execution-role-arn>",
+  "training_instance_type": "<permitted-instance-type>",
+  "endpoint_instance_type": "<permitted-instance-type>",
+  "container_version": "1.7-1",
+  "name_prefix": "ai4i-xgb-v1-0-0-"
+}
