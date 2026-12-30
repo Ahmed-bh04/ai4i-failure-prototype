@@ -145,8 +145,7 @@ def delete_deployment(sm, name, log_path, poll=10):
     except ClientError as error:
         if not is_denied(error):
             raise
-        write_log(f"model {name} not deleted: this role may not delete models. No instance is behind it. "
-                  "Delete it in the SageMaker console", log_path)
+        write_log(f"model {name} not deleted: this role may not delete models. No instance is behind it", log_path)
     return check_cleanup(sm, [name], log_path)
 
 
