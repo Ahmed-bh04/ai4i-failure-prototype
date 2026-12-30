@@ -1,0 +1,4 @@
+split,rows,failures,no_failure,failure_share_percent
+train,7000,237,6763,3.39
+validation,1500,51,1449,3.4
+test,1500,51,1449,3.4

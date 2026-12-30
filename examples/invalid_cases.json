@@ -1,0 +1,54 @@
+[
+  {
+    "id": "N1",
+    "change": "Torque left blank",
+    "expected_message": "Missing field: torque_nm",
+    "reading": {
+      "type": "L",
+      "air_temperature_k": 298.1,
+      "process_temperature_k": 308.6,
+      "rotational_speed_rpm": 1527.0,
+      "torque_nm": "",
+      "tool_wear_min": 16.0
+    }
+  },
+  {
+    "id": "N2",
+    "change": "Unsupported Type",
+    "expected_message": "Type must be L, M or H",
+    "reading": {
+      "type": "X",
+      "air_temperature_k": 298.1,
+      "process_temperature_k": 308.6,
+      "rotational_speed_rpm": 1527.0,
+      "torque_nm": 40.2,
+      "tool_wear_min": 16.0
+    }
+  },
+  {
+    "id": "N3",
+    "change": "Speed is text",
+    "expected_message": "rotational_speed_rpm must be a number",
+    "reading": {
+      "type": "L",
+      "air_temperature_k": 298.1,
+      "process_temperature_k": 308.6,
+      "rotational_speed_rpm": "fast",
+      "torque_nm": 40.2,
+      "tool_wear_min": 16.0
+    }
+  },
+  {
+    "id": "N4",
+    "change": "Torque is infinite",
+    "expected_message": "torque_nm must be finite",
+    "reading": {
+      "type": "L",
+      "air_temperature_k": 298.1,
+      "process_temperature_k": 308.6,
+      "rotational_speed_rpm": 1527.0,
+      "torque_nm": "Infinity",
+      "tool_wear_min": 16.0
+    }
+  }
+]

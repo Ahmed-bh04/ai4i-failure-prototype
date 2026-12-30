@@ -1,0 +1,80 @@
+[
+  {
+    "id": "V1",
+    "record_id": 8,
+    "dataset_label": 0,
+    "reading": {
+      "type": "L",
+      "air_temperature_k": 298.1,
+      "process_temperature_k": 308.6,
+      "rotational_speed_rpm": 1527.0,
+      "torque_nm": 40.2,
+      "tool_wear_min": 16.0
+    }
+  },
+  {
+    "id": "V2",
+    "record_id": 10,
+    "dataset_label": 0,
+    "reading": {
+      "type": "M",
+      "air_temperature_k": 298.5,
+      "process_temperature_k": 309.0,
+      "rotational_speed_rpm": 1741.0,
+      "torque_nm": 28.0,
+      "tool_wear_min": 21.0
+    }
+  },
+  {
+    "id": "V3",
+    "record_id": 12,
+    "dataset_label": 0,
+    "reading": {
+      "type": "H",
+      "air_temperature_k": 298.6,
+      "process_temperature_k": 309.1,
+      "rotational_speed_rpm": 1423.0,
+      "torque_nm": 44.3,
+      "tool_wear_min": 29.0
+    }
+  },
+  {
+    "id": "V4",
+    "record_id": 243,
+    "dataset_label": 1,
+    "reading": {
+      "type": "L",
+      "air_temperature_k": 298.0,
+      "process_temperature_k": 308.2,
+      "rotational_speed_rpm": 1348.0,
+      "torque_nm": 58.8,
+      "tool_wear_min": 202.0
+    }
+  },
+  {
+    "id": "V5",
+    "record_id": 1493,
+    "dataset_label": 1,
+    "reading": {
+      "type": "M",
+      "air_temperature_k": 298.0,
+      "process_temperature_k": 308.7,
+      "rotational_speed_rpm": 1479.0,
+      "torque_nm": 58.5,
+      "tool_wear_min": 176.0
+    }
+  },
+  {
+    "id": "V6",
+    "record_id": 2865,
+    "dataset_label": 1,
+    "reading": {
+      "type": "H",
+      "air_temperature_k": 300.6,
+      "process_temperature_k": 309.4,
+      "rotational_speed_rpm": 1380.0,
+      "torque_nm": 47.6,
+      "tool_wear_min": 246.0
+    }
+  }
+]

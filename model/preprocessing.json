@@ -1,0 +1,52 @@
+{
+  "fitted_on": "7000 training rows",
+  "numeric_features": [
+    "air_temperature_k",
+    "process_temperature_k",
+    "rotational_speed_rpm",
+    "torque_nm",
+    "tool_wear_min"
+  ],
+  "units": {
+    "air_temperature_k": "K",
+    "process_temperature_k": "K",
+    "rotational_speed_rpm": "rpm",
+    "torque_nm": "Nm",
+    "tool_wear_min": "min"
+  },
+  "allowed_types": [
+    "H",
+    "L",
+    "M"
+  ],
+  "type_encoding": "one-hot",
+  "scaling": "none",
+  "feature_order": [
+    "air_temperature_k",
+    "process_temperature_k",
+    "rotational_speed_rpm",
+    "torque_nm",
+    "tool_wear_min",
+    "type_H",
+    "type_L",
+    "type_M"
+  ],
+  "source_columns": {
+    "air_temperature_k": "Air temperature [K]",
+    "process_temperature_k": "Process temperature [K]",
+    "rotational_speed_rpm": "Rotational speed [rpm]",
+    "torque_nm": "Torque [Nm]",
+    "tool_wear_min": "Tool wear [min]",
+    "type": "Type"
+  },
+  "left_out_columns": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "target": "Machine failure"
+}

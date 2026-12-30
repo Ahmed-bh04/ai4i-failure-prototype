@@ -1,0 +1,47 @@
+{
+  "file": "ai4i2020.csv",
+  "bytes": 522048,
+  "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "rows": 10000,
+  "columns": 14,
+  "data_types": {
+    "UDI": "int64",
+    "Product ID": "str",
+    "Type": "str",
+    "Air temperature [K]": "float64",
+    "Process temperature [K]": "float64",
+    "Rotational speed [rpm]": "int64",
+    "Torque [Nm]": "float64",
+    "Tool wear [min]": "int64",
+    "Machine failure": "int64",
+    "TWF": "int64",
+    "HDF": "int64",
+    "PWF": "int64",
+    "OSF": "int64",
+    "RNF": "int64"
+  },
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "duplicate_record_ids": 0,
+  "duplicate_readings": 0,
+  "class_counts": {
+    "0": 9661,
+    "1": 339
+  },
+  "failure_share_percent": 3.39,
+  "type_counts": {
+    "L": 6000,
+    "M": 2997,
+    "H": 1003
+  },
+  "failure_mode_counts": {
+    "TWF": 46,
+    "HDF": 115,
+    "PWF": 95,
+    "OSF": 98,
+    "RNF": 19
+  },
+  "test_rows_with_direct_neighbour_in_training": 1380,
+  "median_air_temperature_change_between_neighbours_k": 0.0,
+  "air_temperature_standard_deviation_k": 2.0
+}
