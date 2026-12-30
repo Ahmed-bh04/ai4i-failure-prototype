@@ -28,7 +28,7 @@ def stamp():
 
 
 def new_name():
-    return PREFIX + now().strftime("%H%M")
+    return PREFIX + now().strftime("%H%M%S")
 
 
 def redact(text):
