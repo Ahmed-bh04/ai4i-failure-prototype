@@ -90,8 +90,7 @@ The tests need no AWS account. They cover the split, the preprocessing, the four
 ## Model and limits
 
 - **Model:** SageMaker built-in XGBoost, container `1.7-1`, one training job. Settings: `objective=binary:logistic`, `num_round=100`, `max_depth=4`, `eta=0.2`, `eval_metric=logloss`, `seed=42`.
-- **Threshold:** 0.15. Rule: highest F2 for class 1 on validation, candidates 0.05 to 0.95 in steps of 0.05, ties to the value nearest 0.50; score at or above the threshold = class 1. It was frozen before any test row was scored.
-
+- **Threshold:** 0.15. Rule: highest F2 for class 1 on validation, candidates 0.05 to 0.95 in steps of 0.05, ties to the value nearest 0.50; score at or above the threshold = class 1. It was frozen before any test row was scored. Moving from 0.50 to 0.15 on validation catches 43 of 51 failures instead of 36, and lowers precision from 0.857 to 0.642 and F1 from 0.774 to 0.729. That is accepted because a missed failure costs more than a false alarm.
 - **The score** runs from 0 to 1, and higher means the reading looks more like past failures. It has not been checked as a probability, so do not read it as one.
 - **Dataset limit:** the records are synthetic and neighbouring rows are related. 1,380 of the 1,500 test rows have a direct neighbour in training, so results on real machines could be worse.
 - **Prototype limit:** the client checks that readings are present, numeric and finite. It does not check that they are physically sensible, and nothing watches the model after deployment.
