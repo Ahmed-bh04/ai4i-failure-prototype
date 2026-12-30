@@ -7,10 +7,11 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+from botocore.exceptions import ClientError
 
 import client
 from client import InvalidReading, TestRowsLocked, check_reading, classify, predict, read_scores
-from deploy import auto_delete, redact
+from deploy import auto_delete, delete_deployment, redact
 from evaluate import choose_threshold, search_thresholds
 from preprocessing import load_json, load_raw, row_to_reading, split_data
 
@@ -140,6 +141,27 @@ def test_account_details_are_hidden():
     account = "1" * 12
     text = redact(f"Endpoint of account {account} with arn:aws:iam::{account}:role/Name not found")
     assert account not in text and "role/Name" not in text
+    assert "my-bucket" not in redact('{"S3Uri": "s3://my-bucket/train/"}')
+
+
+def test_cleanup_reports_a_model_the_role_may_not_delete(tmp_path):
+    name, there = "ai4i-xgb-v1-0-0-1620", {"endpoint", "config", "model"}
+
+    def answer(kind):
+        if kind not in there:
+            raise ClientError({"Error": {"Code": "ValidationException", "Message": f'Could not find {kind} "{name}".'}}, "Describe")
+
+    class Sm:
+        def describe_endpoint(self, EndpointName): answer("endpoint")
+        def describe_endpoint_config(self, EndpointConfigName): answer("config")
+        def describe_model(self, ModelName): answer("model")
+        def delete_endpoint(self, EndpointName): there.remove("endpoint")
+        def delete_endpoint_config(self, EndpointConfigName): there.remove("config")
+        def delete_model(self, ModelName): raise ClientError({"Error": {"Code": "AccessDeniedException", "Message": "no"}}, "DeleteModel")
+
+    left = delete_deployment(Sm(), name, tmp_path / "log.txt", poll=0)
+    assert left == {"endpoints": [], "endpoint_configurations": [], "models": [name]}
+    assert "not deleted" in (tmp_path / "log.txt").read_text()
 
 
 def test_safety_timer_deletes_only_its_own_endpoint():

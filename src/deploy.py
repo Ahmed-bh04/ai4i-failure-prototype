@@ -15,6 +15,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from botocore.exceptions import ClientError
+
 PREFIX = "ai4i-xgb-v1-0-0-"
 BAHRAIN = timezone(timedelta(hours=3))
 
@@ -32,8 +34,9 @@ def new_name():
 
 
 def redact(text):
-    """Hide account numbers and role names before anything is printed."""
-    text = re.sub(r"arn:aws:iam::\d{12}:role/\S+", "<role>", str(text))
+    """Hide account numbers, role names and bucket names before anything is printed or saved."""
+    text = re.sub(r"arn:aws:(iam|sts)::\d{12}:(role|assumed-role)/[\w+=,.@/-]+", "<role>", str(text))
+    text = re.sub(r"s3://[a-z0-9.-]+", "s3://<bucket>", text)
     return re.sub(r"\b\d{12}\b", "<account>", text)
 
 
@@ -56,7 +59,7 @@ def execution_role():
 
 def save_description(description, path, **extra):
     description = {k: v for k, v in description.items() if k != "ResponseMetadata"}
-    Path(path).write_text(json.dumps(description | extra, indent=2, default=str) + "\n", encoding="utf-8")
+    Path(path).write_text(redact(json.dumps(description | extra, indent=2, default=str)) + "\n", encoding="utf-8")
 
 
 # ---------- endpoint ----------
@@ -84,42 +87,67 @@ def wait_for_endpoint(sm, name, poll=15, limit_minutes=20):
     raise TimeoutError(f"{name} was not InService after {limit_minutes} minutes")
 
 
-def project_resources(sm):
-    """Names of this project's endpoints, configurations and models that still exist."""
+def is_denied(error):
+    return error.response["Error"]["Code"] == "AccessDeniedException"
+
+
+def exists(describe, **name):
+    """Ask for one resource by name. Some lab roles may not list resources, but they may describe them."""
+    try:
+        describe(**name)
+        return True
+    except ClientError as error:
+        if "could not find" in error.response["Error"]["Message"].lower():
+            return False
+        raise
+
+
+def project_resources(sm, names):
+    """Which of these names still exist as an endpoint, an endpoint configuration or a model."""
     return {
-        "endpoints": [e["EndpointName"] for e in sm.list_endpoints(NameContains="ai4i-xgb", MaxResults=100)["Endpoints"]],
-        "endpoint_configurations": [e["EndpointConfigName"] for e in
-                                    sm.list_endpoint_configs(NameContains="ai4i-xgb", MaxResults=100)["EndpointConfigs"]],
-        "models": [m["ModelName"] for m in sm.list_models(NameContains="ai4i-xgb", MaxResults=100)["Models"]],
+        "endpoints": [n for n in names if exists(sm.describe_endpoint, EndpointName=n)],
+        "endpoint_configurations": [n for n in names if exists(sm.describe_endpoint_config, EndpointConfigName=n)],
+        "models": [n for n in names if exists(sm.describe_model, ModelName=n)],
     }
+
+
+def write_log(line, log_path):
+    line = f"{stamp()} {line}"
+    print(line, flush=True)
+    with open(log_path, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+
+
+def check_cleanup(sm, names, log_path):
+    left = project_resources(sm, names)
+    write_log(f"checked by name {', '.join(names)}. Still there: {json.dumps(left)}", log_path)
+    return left
 
 
 def delete_deployment(sm, name, log_path, poll=10):
     """Delete endpoint, configuration and model, in this order, and log each result."""
     if not name.startswith(PREFIX):
         raise ValueError(f"{name} does not belong to this project")
-
-    def log(line):
-        print(line, flush=True)
-        with open(log_path, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
-
     sm.delete_endpoint(EndpointName=name)
-    log(f"{stamp()} delete requested: endpoint {name}")
+    write_log(f"delete requested: endpoint {name}", log_path)
     for _ in range(60):
-        if name not in project_resources(sm)["endpoints"]:
+        if not exists(sm.describe_endpoint, EndpointName=name):
             break
         time.sleep(poll)
     else:
-        raise TimeoutError("the endpoint is still listed")
-    log(f"{stamp()} endpoint gone: {name}")
+        raise TimeoutError("the endpoint still exists")
+    write_log(f"endpoint gone: {name}", log_path)
     sm.delete_endpoint_config(EndpointConfigName=name)
-    log(f"{stamp()} deleted: endpoint configuration {name}")
-    sm.delete_model(ModelName=name)
-    log(f"{stamp()} deleted: model {name}")
-    left = project_resources(sm)
-    log(f"{stamp()} still listed for ai4i-xgb: {json.dumps(left)}")
-    return left
+    write_log(f"deleted: endpoint configuration {name}", log_path)
+    try:
+        sm.delete_model(ModelName=name)
+        write_log(f"deleted: model {name}", log_path)
+    except ClientError as error:
+        if not is_denied(error):
+            raise
+        write_log(f"model {name} not deleted: this role may not delete models. No instance is behind it. "
+                  "Delete it in the SageMaker console", log_path)
+    return check_cleanup(sm, [name], log_path)
 
 
 # ---------- safety timer ----------

@@ -68,7 +68,7 @@ MODEL_PLACEHOLDER
 
 ## Cleanup
 
-An endpoint costs money for as long as it exists. Step 14 of notebook 02 and step 17 of notebook 03 delete the endpoint, its configuration and the SageMaker model, then list what is left. A safety timer also deletes each endpoint after 60 minutes. To remove the files as well, delete the `ai4i-xgb-v1-0-0/` folder in your bucket.
+An endpoint costs money for as long as it exists. Step 14 of notebook 02 and step 17 of notebook 03 delete the endpoint, its configuration and the SageMaker model, then check by name that nothing is left. If your role may not delete models, the notebook says so and you delete the model in the console. A safety timer also deletes each endpoint after 60 minutes. To remove the files as well, delete the `ai4i-xgb-v1-0-0/` folder in your bucket.
 
 ## Version
 
